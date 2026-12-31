@@ -35,9 +35,6 @@ def walk(dir: str, max_size: int) -> Generator[dict[str, Any], None, None]:
             file_path = os.path.join(root, file)
             rel_path = os.path.relpath(file_path, dir)
 
-            with open(file_path, mode="r", encoding="utf-8", errors="ignore") as f:
-                lines = f.readlines()
-
             with open(file_path, mode="rb") as f:
                 code = f.read()
                 chunks = splitter.split(code)
@@ -48,7 +45,7 @@ def walk(dir: str, max_size: int) -> Generator[dict[str, Any], None, None]:
                         "file_name": file,
                         "start_line": chunk.start,
                         "end_line": chunk.end,
-                        "text": "\n".join(lines[chunk.start : chunk.end]),
+                        "text": chunk.text,
                         "size": chunk.size,
                     }
 
